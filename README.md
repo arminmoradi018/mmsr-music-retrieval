@@ -1,0 +1,51 @@
+# MMSR Music Retrieval
+
+Practical project for the course *Multimedia Search and Retrieval* (KV 344.038), JKU Linz, winter term 2026/27.
+
+Given a query track from the Music4All-Onion dataset (4,148 tracks), the system returns the most similar tracks. Several single- and multimodal retrieval systems are implemented and can be compared in a web interface.
+
+## Retrieval systems
+
+All systems exclude the query track from the results. Similarity is cosine similarity between feature vectors.
+
+| System | Features |
+|---|---|
+| Random | random tracks, new list for every query |
+| Lyrics | BERT lyrics embeddings (768-d) |
+| Audio | MFCC bag-of-words (500-d) |
+| Video | VGG19 video features (8192-d) |
+| Early Fusion | concatenation of the L2-normalised lyrics, audio and video features |
+| Late Fusion | mean of the per-query min-max-normalised lyrics, audio and video similarities |
+| NN Lyrics / NN Audio / NN Video | provided neural-network embeddings (128-d) |
+
+## Evaluation
+
+A retrieved track is relevant if it shares at least one genre with the query track.
+Accuracy: Precision@k, Recall@k, MRR@k, nDCG@k. Beyond accuracy: Coverage@k, Pop@k (mean total listens).
+Metrics are computed for every query and k ∈ {5, 10, 20, 50, 100}.
+
+## Repository structure
+
+```
+app.py                          Streamlit user interface
+requirements.txt                Python packages for the interface
+notebooks/
+  01_export_results.ipynb       computes rankings and metrics, writes the files in data/
+data/
+  tracks.csv                    track metadata, genres, listens, YouTube URL
+  rankings.npz                  top-100 retrieved tracks per system and query
+  summary_metrics.csv           mean metrics per system and k
+```
+
+## Reproduce
+
+1. Put the dataset files in `MyDrive/MMSR_dataset` (neural-network embeddings in `MMSR_dataset/neural_embeddings`).
+2. Run `notebooks/01_export_results.ipynb` in Google Colab. It writes the result files to `MMSR_dataset/export`.
+3. Copy `tracks.csv`, `rankings.npz` and `summary_metrics.csv` to `data/`.
+
+Run the interface locally:
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
