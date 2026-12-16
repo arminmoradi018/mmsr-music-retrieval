@@ -33,11 +33,14 @@ app.py                          Streamlit user interface
 requirements.txt                Python packages for the interface
 notebooks/
   01_export_results.ipynb       computes the rankings and metrics in data/
+  02_analysis.ipynb             tables and figures for the report (RQ1, RQ2, cutoffs)
 data/
   tracks.csv                    track metadata, genres, listens, YouTube URL
   rankings.npz                  top-100 retrieved tracks per system and query
   summary_metrics.csv           mean metrics per system and k
   per_query_metrics.csv.gz      metrics for every query, system and k
+figures/                        figures for the report (PDF, PNG)
+tables/                         tables for the report (CSV, LaTeX)
 ```
 
 ## Reproduce the results
