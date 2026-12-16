@@ -66,6 +66,7 @@ MyDrive/MMSR_dataset/
 1. Open `notebooks/01_export_results.ipynb` in Google Colab and run all cells.
 2. The notebook writes the result files to `MMSR_dataset/export`.
 3. Copy them to `data/` to use them in the interface.
+4. Run `notebooks/02_analysis.ipynb` to create the files in `figures/` and `tables/`. It does not need the original dataset: in Colab it downloads the files in `data/` from this repository.
 
 ## Run the interface locally
 
