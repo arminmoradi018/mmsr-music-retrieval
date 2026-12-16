@@ -35,6 +35,7 @@ data/
   tracks.csv                    track metadata, genres, listens, YouTube URL
   rankings.npz                  top-100 retrieved tracks per system and query
   summary_metrics.csv           mean metrics per system and k
+  per_query_metrics.csv.gz      metrics for every query, system and k
 ```
 
 ## Reproduce
