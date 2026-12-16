@@ -4,6 +4,8 @@ Practical project for the course *Multimedia Search and Retrieval* (KV 344.038),
 
 Given a query track from the Music4All-Onion dataset (4,148 tracks), the system returns the most similar tracks. Several single- and multimodal retrieval systems are implemented and can be compared in a web interface.
 
+Live interface: https://mmsr-retrieval-jku-2026.streamlit.app
+
 ## Retrieval systems
 
 All systems exclude the query track from the results. Similarity is cosine similarity between feature vectors.
@@ -30,7 +32,7 @@ Metrics are computed for every query and k ∈ {5, 10, 20, 50, 100}.
 app.py                          Streamlit user interface
 requirements.txt                Python packages for the interface
 notebooks/
-  01_export_results.ipynb       computes rankings and metrics, writes the files in data/
+  01_export_results.ipynb       computes the rankings and metrics in data/
 data/
   tracks.csv                    track metadata, genres, listens, YouTube URL
   rankings.npz                  top-100 retrieved tracks per system and query
