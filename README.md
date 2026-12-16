@@ -38,13 +38,31 @@ data/
   per_query_metrics.csv.gz      metrics for every query, system and k
 ```
 
-## Reproduce
+## Reproduce the results
+The result files in `data/` are already included. The steps below are only needed to create them again from the original dataset.
 
-1. Put the dataset files in `MyDrive/MMSR_dataset` (neural-network embeddings in `MMSR_dataset/neural_embeddings`).
-2. Run `notebooks/01_export_results.ipynb` in Google Colab. It writes the result files to `MMSR_dataset/export`.
-3. Copy `tracks.csv`, `rankings.npz` and `summary_metrics.csv` to `data/`.
+The original dataset (TSV files) is provided by the course and is not included in this repository. The notebook expects it in this folder in Google Drive:
 
-Run the interface locally:
+```
+MyDrive/MMSR_dataset/
+  id_information_mmsr.tsv
+  id_genres_mmsr.tsv
+  id_total_listens.tsv
+  id_url_mmsr.tsv
+  id_lyrics_bert_mmsr.tsv
+  id_mfcc_bow_mmsr.tsv
+  id_vgg19_mmsr.tsv
+  neural_embeddings/
+    f1_lyrics_bert.tsv
+    f1_mfcc_bow.tsv
+    f1_vgg19_2.tsv
+```
+
+1. Open `notebooks/01_export_results.ipynb` in Google Colab and run all cells.
+2. The notebook writes the result files to `MMSR_dataset/export`.
+3. Copy them to `data/` to use them in the interface.
+
+## Run the interface locally
 
 ```
 pip install -r requirements.txt
